@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kasir Piscok</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <style>
+      :root {
+        --bg: #f3f1ee;
+        --cd: #fff;
+        --tx: #2a1a12;
+        --mu: #78675c;
+        --pr: #4a2a1a;
+        --pt: #fff;
+        --ac: #f2c230;
+        --bd: #ddd5cd;
+        --er: #b3261e;
+        --ok: #1b7a3a;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #181210;
+          --cd: #241b17;
+          --tx: #f3e8df;
+          --mu: #b3a296;
+          --pr: #f2c230;
+          --pt: #2a1a12;
+          --bd: #3d302a;
+          --er: #ff8a80;
+          --ok: #7bd88f;
+          color-scheme: dark;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--tx);
+        font:
+          15px/1.45 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      body {
+        min-height: 100vh;
+        padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 12px;
+      }
+      h1,
+      h2 {
+        margin: 0 0 8px;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 17px;
+      }
+      input {
+        font: inherit;
+        color: inherit;
+        background: var(--cd);
+        border: 1px solid var(--bd);
+        border-radius: 8px;
+        padding: 10px;
+        width: 100%;
+        min-width: 0;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 0;
+        border-radius: 8px;
+        padding: 10px 14px;
+        background: var(--pr);
+        color: var(--pt);
+        font-weight: 600;
+      }
+      button.g {
+        background: transparent;
+        color: var(--tx);
+        border: 1px solid var(--bd);
+      }
+      button.d {
+        background: transparent;
+        color: var(--er);
+        border: 1px solid var(--bd);
+        padding: 6px 10px;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--ac);
+        outline-offset: 1px;
+      }
+      .box {
+        background: var(--cd);
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 12px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .row > * {
+        flex: 1;
+      }
+      .row > button {
+        flex: none;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        background: var(--pr);
+        color: var(--pt);
+      }
+      .top button {
+        background: transparent;
+        color: var(--pt);
+        border: 1px solid currentColor;
+        padding: 6px 10px;
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        margin: 12px 0;
+      }
+      nav button {
+        background: var(--cd);
+        color: var(--tx);
+        border: 1px solid var(--bd);
+        white-space: nowrap;
+      }
+      nav button.on {
+        background: var(--ac);
+        color: #2a1a12;
+        border-color: var(--ac);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 8px;
+      }
+      .item {
+        background: var(--cd);
+        border: 1px solid var(--bd);
+        color: var(--tx);
+        text-align: left;
+        padding: 12px;
+        border-left: 5px solid var(--ac);
+      }
+      .item b {
+        display: block;
+      }
+      .item span {
+        color: var(--mu);
+        font-weight: 400;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 700px) {
+        .two {
+          grid-template-columns: 1fr;
+        }
+      }
+      .li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--bd);
+      }
+      .li:last-child {
+        border: 0;
+      }
+      .mu {
+        color: var(--mu);
+      }
+      .big {
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .qty {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .qty button {
+        padding: 2px 10px;
+      }
+      .sum {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .sum div {
+        background: var(--cd);
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        padding: 10px;
+      }
+      .sum small {
+        color: var(--mu);
+        display: block;
+      }
+      .neg {
+        color: var(--er);
+      }
+      .pos {
+        color: var(--ok);
+      }
+      .hide {
+        display: none;
+      }
+      .err {
+        color: var(--er);
+        min-height: 20px;
+      }
+      .ov {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 9;
+      }
+      .paper {
+        background: #fffef8;
+        color: #222;
+        max-width: 340px;
+        width: 100%;
+        max-height: 90vh;
+        overflow: auto;
+        padding: 16px;
+        border-radius: 4px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      }
+      .paper pre {
+        margin: 0 0 12px;
+        font:
+          13px/1.4 "Courier New",
+          monospace;
+        white-space: pre-wrap;
+      }
+      .login {
+        max-width: 360px;
+        margin: 12vh auto 0;
+      }
+      .paper .row {
+        flex-wrap: wrap;
+      }
+      @media print {
+        html,
+        body {
+          background: #fff !important;
+        }
+        body > *:not(.ov) {
+          display: none !important;
+        }
+        .ov {
+          position: static;
+          background: none;
+          padding: 0;
+          display: block;
+        }
+        .paper {
+          box-shadow: none;
+          max-width: none;
+          width: 100%;
+          max-height: none;
+          overflow: visible;
+          padding: 0;
+        }
+        .paper .row {
+          display: none;
+        }
+        .paper pre {
+          font-size: 12px;
+        }
+        @page {
+          margin: 4mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="root"><p class="mu">Memuat...</p></main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script>
+      // ====== ISI DUA BARIS INI (dari Supabase: Project Settings > API) ======
+      const SUPABASE_URL = "https://xvhyqztmyzakvpbrdayl.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_Gh-uiK_zn0SxOj3Aqcm4Lg_anFaFJm5";
+      // =======================================================================
+      // ====== DATA TOKO untuk struk (kosongkan jika tidak ingin ditampilkan) ======
+      const TOKO_NAMA = "Kasir Piscok";
+      const TOKO_ALAMAT = "Tugu Karya 1, Cipondoh, Tangerang";
+      const TOKO_HP = "083866862462";
+      const $ = (s) => document.querySelector(s);
+      const el = (t, p = {}, ...k) => {
+        const e = document.createElement(t);
+        for (const a in p) {
+          if (a === "on") for (const v in p.on) e.addEventListener(v, p.on[v]);
+          else e.setAttribute(a, p[a]);
+        }
+        k.flat().forEach((c) => e.append(c instanceof Node ? c : document.createTextNode(String(c))));
+        return e;
+      };
+      const rp = (n) => "Rp" + Number(n || 0).toLocaleString("id-ID");
+      const dk = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      const root = $("#root");
+      const msg = (t) => root.replaceChildren(el("p", { class: "err" }, t));
+      const S = { me: null, menu: [], sales: [], exp: [], users: [], cart: {}, tab: "kasir", date: dk(), built: false, reg: false };
+      const isSuper = () => S.me && S.me.role === "super";
+      let sb = null,
+        timer = null;
+      async function run(p) {
+        const { data, error } = await p;
+        if (error) {
+          alert("Gagal: " + error.message);
+          return null;
+        }
+        return data === null ? true : data;
+      }
+
+      if (SUPABASE_URL.startsWith("ISI_") || SUPABASE_KEY.startsWith("ISI_")) msg("Belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_KEY di bagian atas script file index.html.");
+      else {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        init();
+      }
+
+      async function init() {
+        const {
+          data: { session },
+        } = await sb.auth.getSession();
+        if (session) await enter();
+        else authView();
+      }
+      async function enter() {
+        const {
+          data: { user },
+        } = await sb.auth.getUser();
+        const { data, error } = await sb.from("profiles").select("*").eq("id", user.id).single();
+        if (error || !data) {
+          await sb.auth.signOut();
+          return authView("Profil akun tidak ditemukan. Hubungi Super Admin.");
+        }
+        if (data.status !== "active") {
+          await sb.auth.signOut();
+          return authView(data.status === "pending" ? "Akunmu belum disetujui Super Admin." : "Akunmu dinonaktifkan oleh Super Admin.");
+        }
+        S.me = data;
+        build();
+        await reload();
+        clearInterval(timer);
+        timer = setInterval(() => {
+          if (!document.querySelector(".ov")) reload();
+        }, 15000);
+      }
+      function authView(note) {
+        S.built = false;
+        const n = el("input", { placeholder: "Nama lengkap" }),
+          u = el("input", { type: "email", placeholder: "Email", autocomplete: "email" }),
+          p = el("input", { type: "password", placeholder: "Password (minimal 6 karakter)", autocomplete: "current-password" });
+        const e = el("div", { class: "err" }, note || ""),
+          ok = el("div", { class: "pos" });
+        const go = async () => {
+          e.textContent = "";
+          ok.textContent = "";
+          const em = u.value.trim().toLowerCase(),
+            pw = p.value;
+          if (!em || pw.length < 6) {
+            e.textContent = "Isi email dan password (minimal 6 karakter).";
+            return;
+          }
+          if (S.reg) {
+            if (!n.value.trim()) {
+              e.textContent = "Isi nama lengkap.";
+              return;
+            }
+            const { error } = await sb.auth.signUp({ email: em, password: pw, options: { data: { name: n.value.trim() } } });
+            if (error) {
+              e.textContent = error.message;
+              return;
+            }
+            await sb.auth.signOut();
+            S.reg = false;
+            authView();
+            $("#ok").textContent = "Pendaftaran berhasil. Akun pertama menjadi Super Admin. Akun berikutnya aktif setelah disetujui Super Admin.";
+            return;
+          }
+          const { error } = await sb.auth.signInWithPassword({ email: em, password: pw });
+          if (error) {
+            e.textContent = "Email atau password salah (atau email belum dikonfirmasi).";
+            return;
+          }
+          await enter();
+        };
+        [n, u, p].forEach((i) =>
+          i.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter") go();
+          }),
+        );
+        ok.id = "ok";
+        root.replaceChildren(
+          el(
+            "div",
+            { class: "box login" },
+            el("h1", {}, "Kasir Piscok"),
+            el("p", { class: "mu" }, S.reg ? "Daftar sebagai Admin. Akun aktif setelah disetujui Super Admin." : "Masuk sebagai Super Admin atau Admin."),
+            S.reg ? el("div", {}, n, el("br")) : "",
+            u,
+            el("br"),
+            p,
+            el("br"),
+            e,
+            ok,
+            el("button", { style: "width:100%;margin-top:6px", on: { click: go } }, S.reg ? "Daftar" : "Masuk"),
+            el(
+              "button",
+              {
+                class: "g",
+                style: "width:100%;margin-top:6px",
+                on: {
+                  click: () => {
+                    S.reg = !S.reg;
+                    authView();
+                  },
+                },
+              },
+              S.reg ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar",
+            ),
+          ),
+        );
+      }
+      async function logout() {
+        clearInterval(timer);
+        await sb.auth.signOut();
+        S.me = null;
+        S.cart = {};
+        authView();
+      }
+
+      async function reload() {
+        const [m, s, x] = await Promise.all([
+          sb.from("menu").select("*").order("name"),
+          sb.from("sales").select("*").eq("date", S.date).order("ts", { ascending: false }),
+          sb.from("expenses").select("*").eq("date", S.date).order("ts", { ascending: false }),
+        ]);
+        if (m.error || s.error || x.error) {
+          console.error(m.error || s.error || x.error);
+          return;
+        }
+        S.menu = m.data;
+        S.sales = s.data;
+        S.exp = x.data;
+        if (isSuper()) {
+          const u = await sb.from("profiles").select("*").order("name");
+          if (!u.error) S.users = u.data;
+        }
+        refresh();
+      }
+
+      function build() {
+        S.built = true;
+        const tabs = [
+          ["kasir", "Kasir"],
+          ["menu", "Menu & Harga"],
+          ["keluar", "Pengeluaran"],
+          ["lap", "Laporan"],
+        ];
+        if (isSuper()) tabs.push(["user", "Pengguna"]);
+        const nav = el("nav", {});
+        tabs.forEach(([k, l]) =>
+          nav.append(
+            el(
+              "button",
+              {
+                "data-t": k,
+                on: {
+                  click: () => {
+                    S.tab = k;
+                    showTab();
+                  },
+                },
+              },
+              l,
+            ),
+          ),
+        );
+        const paid = el("input", { id: "paid", type: "number", inputmode: "numeric", placeholder: "Uang diterima" });
+        const sec = (id, ...k) => el("section", { id: "t-" + id, class: "hide" }, ...k);
+        const f = (ph, id, type) => el("input", { id, placeholder: ph, type: type || "text", inputmode: type === "number" ? "numeric" : "text" });
+        root.replaceChildren(
+          el("div", { class: "top" }, el("b", {}, "Kasir Piscok"), el("span", {}, S.me.name + " (" + (isSuper() ? "Super Admin" : "Admin") + ")"), el("button", { on: { click: logout } }, "Keluar")),
+          el(
+            "main",
+            {},
+            nav,
+            sec(
+              "kasir",
+              el(
+                "div",
+                { class: "two" },
+                el("div", {}, el("h2", {}, "Pilih menu"), el("div", { class: "grid", id: "grid" })),
+                el(
+                  "div",
+                  { class: "box" },
+                  el("h2", {}, "Pesanan"),
+                  el("div", { id: "cart" }),
+                  el("div", { class: "li" }, el("b", {}, "Total"), el("span", { class: "big", id: "tot" }, "Rp0")),
+                  paid,
+                  el("p", { id: "chg", class: "mu" }),
+                  el("button", { style: "width:100%", on: { click: checkout } }, "Bayar & cetak struk"),
+                ),
+              ),
+            ),
+            sec(
+              "menu",
+              el("div", { class: "box", id: "menuform" }, el("h2", {}, "Tambah menu"), el("div", { class: "row" }, f("Nama menu", "mn"), f("Harga jual", "mp", "number"), el("button", { on: { click: addMenu } }, "Simpan"))),
+              el("div", { class: "box" }, el("h2", {}, "Daftar menu"), el("div", { id: "menulist" })),
+            ),
+            sec(
+              "keluar",
+              el("div", { class: "box" }, el("h2", {}, "Catat pengeluaran"), el("div", { class: "row" }, f("Keterangan (mis. beli pisang)", "ek"), f("Jumlah", "ej", "number"), el("button", { on: { click: addExp } }, "Simpan"))),
+              el("div", { class: "box" }, el("h2", {}, "Pengeluaran tanggal terpilih"), el("div", { id: "explist" })),
+            ),
+            sec(
+              "lap",
+              el(
+                "div",
+                { class: "box" },
+                el(
+                  "label",
+                  {},
+                  "Tanggal laporan ",
+                  el("input", {
+                    type: "date",
+                    id: "rd",
+                    value: S.date,
+                    on: {
+                      change: (e) => {
+                        S.date = e.target.value || dk();
+                        reload();
+                      },
+                    },
+                  }),
+                ),
+              ),
+              el("div", { class: "sum", id: "sum" }),
+              el("div", { class: "box" }, el("h2", {}, "Terjual per menu"), el("div", { id: "rec" })),
+              el("div", { class: "box" }, el("h2", {}, "Transaksi"), el("div", { id: "sales" })),
+            ),
+            sec("user", el("div", { class: "box" }, el("h2", {}, "Akun"), el("p", { class: "mu" }, "Admin baru mendaftar sendiri lewat halaman login, lalu disetujui di sini."), el("div", { id: "ulist" }))),
+          ),
+        );
+        paid.addEventListener("input", cartInfo);
+        if (!isSuper()) $("#menuform").classList.add("hide");
+        showTab();
+      }
+      function showTab() {
+        document.querySelectorAll("section").forEach((s) => s.classList.toggle("hide", s.id !== "t-" + S.tab));
+        document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.t === S.tab));
+      }
+      const empty = (t) => el("p", { class: "mu" }, t);
+      function refresh() {
+        if (!S.built) return;
+        grid();
+        cart();
+        menuList();
+        expList();
+        report();
+        if (isSuper()) userList();
+      }
+
+      function grid() {
+        const g = $("#grid");
+        if (!S.menu.length) {
+          g.replaceChildren(empty(isSuper() ? "Belum ada menu. Buka tab Menu & Harga." : "Belum ada menu. Minta Super Admin menambahkannya."));
+          return;
+        }
+        g.replaceChildren(
+          ...S.menu.map((m) =>
+            el(
+              "button",
+              {
+                class: "item",
+                on: {
+                  click: () => {
+                    S.cart[m.id] = (S.cart[m.id] || 0) + 1;
+                    cart();
+                  },
+                },
+              },
+              el("b", {}, m.name),
+              el("span", {}, rp(m.price)),
+            ),
+          ),
+        );
+      }
+      const lines = () =>
+        Object.entries(S.cart)
+          .map(([id, q]) => {
+            const m = S.menu.find((x) => x.id === id);
+            return m && q > 0 ? { id, name: m.name, price: m.price, qty: q } : null;
+          })
+          .filter(Boolean);
+      const total = () => lines().reduce((a, l) => a + l.price * l.qty, 0);
+      function cart() {
+        const L = lines(),
+          c = $("#cart");
+        c.replaceChildren(
+          ...(L.length
+            ? L.map((l) =>
+                el(
+                  "div",
+                  { class: "li" },
+                  el("span", {}, l.name, el("br"), el("small", { class: "mu" }, rp(l.price) + " x " + l.qty)),
+                  el(
+                    "div",
+                    { class: "qty" },
+                    el(
+                      "button",
+                      {
+                        class: "g",
+                        "aria-label": "Kurangi",
+                        on: {
+                          click: () => {
+                            S.cart[l.id]--;
+                            cart();
+                          },
+                        },
+                      },
+                      "-",
+                    ),
+                    el("b", {}, l.qty),
+                    el(
+                      "button",
+                      {
+                        class: "g",
+                        "aria-label": "Tambah",
+                        on: {
+                          click: () => {
+                            S.cart[l.id]++;
+                            cart();
+                          },
+                        },
+                      },
+                      "+",
+                    ),
+                  ),
+                ),
+              )
+            : [empty("Klik menu untuk menambah pesanan.")]),
+        );
+        $("#tot").textContent = rp(total());
+        cartInfo();
+      }
+      function cartInfo() {
+        const t = total(),
+          p = Number($("#paid").value || 0);
+        $("#chg").textContent = p ? (p >= t ? "Kembalian: " + rp(p - t) : "Kurang: " + rp(t - p)) : "";
+      }
+      async function checkout() {
+        const L = lines().map(({ name, price, qty }) => ({ name, price, qty })),
+          t = total(),
+          p = Number($("#paid").value || 0);
+        if (!L.length) return alert("Pesanan masih kosong.");
+        if (p < t) return alert("Uang diterima kurang dari total.");
+        const now = new Date(),
+          no = "INV" + dk(now).replaceAll("-", "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+        const row = await run(
+          sb
+            .from("sales")
+            .insert({ no, items: L, total: t, paid: p, kembali: p - t, by_name: S.me.name, date: dk(now), ts: now.getTime() })
+            .select()
+            .single(),
+        );
+        if (!row) return;
+        S.cart = {};
+        $("#paid").value = "";
+        cart();
+        receipt(row);
+        reload();
+      }
+      function receiptText(s) {
+        const W = 32,
+          ln = (a, b) => a + String(b).padStart(Math.max(1, W - a.length)),
+          hr = "-".repeat(W);
+        const out = [TOKO_NAMA.toUpperCase(), ...(TOKO_ALAMAT ? [TOKO_ALAMAT] : []), ...(TOKO_HP ? ["Telp: " + TOKO_HP] : []), "", hr, "No   : " + s.no, "Waktu: " + new Date(Number(s.ts)).toLocaleString("id-ID"), "Kasir: " + s.by_name, hr];
+        s.items.forEach((i) => {
+          out.push(i.name);
+          out.push(ln("  " + i.qty + " x " + rp(i.price), rp(i.qty * i.price)));
+        });
+        out.push(hr, ln("TOTAL", rp(s.total)), ln("Bayar", rp(s.paid)), ln("Kembali", rp(s.kembali)), hr, "", "Terima kasih!");
+        return out.join("\n");
+      }
+      function receipt(s) {
+        const txt = receiptText(s),
+          o = el(
+            "div",
+            {
+              class: "ov",
+              on: {
+                click: (e) => {
+                  if (e.target === o) o.remove();
+                },
+              },
+            },
+            el(
+              "div",
+              { class: "paper" },
+              el("pre", {}, txt),
+              el(
+                "div",
+                { class: "row" },
+                el(
+                  "button",
+                  {
+                    on: {
+                      click: async (e) => {
+                        try {
+                          await navigator.clipboard.writeText(txt);
+                          e.target.textContent = "Tersalin";
+                        } catch (x) {
+                          e.target.textContent = "Gagal menyalin";
+                        }
+                      },
+                    },
+                  },
+                  "Salin struk",
+                ),
+                el("button", { on: { click: () => window.print() } }, "Cetak struk"),
+                el(
+                  "button",
+                  {
+                    on: {
+                      click: () => {
+                        const a = el("a", { href: URL.createObjectURL(new Blob([txt], { type: "text/plain" })), download: s.no + ".txt" });
+                        document.body.append(a);
+                        a.click();
+                        a.remove();
+                      },
+                    },
+                  },
+                  "Unduh struk",
+                ),
+                el("button", { class: "g", style: "color:#222", on: { click: () => o.remove() } }, "Tutup"),
+              ),
+            ),
+          );
+        document.body.append(o);
+      }
+      async function addMenu() {
+        const n = $("#mn").value.trim(),
+          p = Number($("#mp").value);
+        if (!n || !(p > 0)) return alert("Isi nama menu dan harga yang benar.");
+        if (await run(sb.from("menu").insert({ name: n, price: p }))) {
+          $("#mn").value = "";
+          $("#mp").value = "";
+          reload();
+        }
+      }
+      function menuList() {
+        const b = $("#menulist");
+        if (!S.menu.length) {
+          b.replaceChildren(el("p", { class: "mu" }, "Belum ada menu."), ...(isSuper() ? [el("button", { class: "g", on: { click: seedMenu } }, "Tambah contoh menu piscok")] : []));
+          return;
+        }
+        b.replaceChildren(
+          ...S.menu.map((m) =>
+            el(
+              "div",
+              { class: "li" },
+              el("span", {}, m.name),
+              el(
+                "span",
+                { class: "row" },
+                el("b", {}, rp(m.price)),
+                ...(isSuper()
+                  ? [
+                      el(
+                        "button",
+                        {
+                          class: "g",
+                          on: {
+                            click: async () => {
+                              const v = prompt("Harga jual baru untuk " + m.name, m.price);
+                              if (v === null) return;
+                              const n = Number(v);
+                              if (!(n > 0)) return alert("Harga tidak valid.");
+                              if (await run(sb.from("menu").update({ price: n }).eq("id", m.id))) reload();
+                            },
+                          },
+                        },
+                        "Ubah harga",
+                      ),
+                      el(
+                        "button",
+                        {
+                          class: "d",
+                          on: {
+                            click: async () => {
+                              if (confirm("Hapus " + m.name + "?") && (await run(sb.from("menu").delete().eq("id", m.id)))) reload();
+                            },
+                          },
+                        },
+                        "Hapus",
+                      ),
+                    ]
+                  : []),
+              ),
+            ),
+          ),
+        );
+      }
+      async function seedMenu() {
+        if (
+          await run(
+            sb.from("menu").insert([
+              { name: "Piscok Original", price: 8000 },
+              { name: "Piscok Keju", price: 10000 },
+              { name: "Piscok Coklat Lumer", price: 12000 },
+            ]),
+          )
+        )
+          reload();
+      }
+      async function addExp() {
+        const k = $("#ek").value.trim(),
+          j = Number($("#ej").value);
+        if (!k || !(j > 0)) return alert("Isi keterangan dan jumlah pengeluaran.");
+        const now = new Date();
+        if (await run(sb.from("expenses").insert({ note: k, amount: j, by_name: S.me.name, date: dk(now), ts: now.getTime() }))) {
+          $("#ek").value = "";
+          $("#ej").value = "";
+          reload();
+        }
+      }
+      function expList() {
+        $("#explist").replaceChildren(
+          ...(S.exp.length
+            ? S.exp.map((e) =>
+                el(
+                  "div",
+                  { class: "li" },
+                  el("span", {}, e.note, el("br"), el("small", { class: "mu" }, e.by_name)),
+                  el(
+                    "span",
+                    { class: "row" },
+                    el("b", { class: "neg" }, rp(e.amount)),
+                    ...(isSuper()
+                      ? [
+                          el(
+                            "button",
+                            {
+                              class: "d",
+                              on: {
+                                click: async () => {
+                                  if (confirm("Hapus catatan ini?") && (await run(sb.from("expenses").delete().eq("id", e.id)))) reload();
+                                },
+                              },
+                            },
+                            "Hapus",
+                          ),
+                        ]
+                      : []),
+                  ),
+                ),
+              )
+            : [empty("Belum ada pengeluaran pada " + S.date + ". Ubah tanggal di tab Laporan untuk melihat hari lain.")]),
+        );
+      }
+      function report() {
+        const sl = S.sales,
+          ex = S.exp,
+          om = sl.reduce((a, s) => a + s.total, 0),
+          pg = ex.reduce((a, e) => a + e.amount, 0),
+          lb = om - pg;
+        const box = (l, v, c) => el("div", {}, el("small", {}, l), el("b", { class: "big " + (c || "") }, rp(v)));
+        $("#sum").replaceChildren(box("Pendapatan", om), box("Pengeluaran", pg, "neg"), box("Laba bersih", lb, lb < 0 ? "neg" : "pos"));
+        const rec = {};
+        sl.forEach((s) =>
+          s.items.forEach((i) => {
+            rec[i.name] = (rec[i.name] || 0) + i.qty;
+          }),
+        );
+        const re = Object.entries(rec);
+        $("#rec").replaceChildren(...(re.length ? re.map(([n, q]) => el("div", { class: "li" }, el("span", {}, n), el("b", {}, q + " porsi"))) : [empty("Belum ada penjualan.")]));
+        $("#sales").replaceChildren(
+          ...(sl.length
+            ? sl.map((s) =>
+                el(
+                  "div",
+                  { class: "li" },
+                  el("span", {}, s.no, el("br"), el("small", { class: "mu" }, new Date(Number(s.ts)).toLocaleTimeString("id-ID") + " oleh " + s.by_name)),
+                  el(
+                    "span",
+                    { class: "row" },
+                    el("b", {}, rp(s.total)),
+                    el("button", { class: "g", on: { click: () => receipt(s) } }, "Struk"),
+                    ...(isSuper()
+                      ? [
+                          el(
+                            "button",
+                            {
+                              class: "d",
+                              on: {
+                                click: async () => {
+                                  if (confirm("Hapus transaksi " + s.no + "?") && (await run(sb.from("sales").delete().eq("id", s.id)))) reload();
+                                },
+                              },
+                            },
+                            "Hapus",
+                          ),
+                        ]
+                      : []),
+                  ),
+                ),
+              )
+            : [empty("Belum ada transaksi.")]),
+        );
+      }
+      const setStatus = async (id, status) => {
+        if (await run(sb.from("profiles").update({ status }).eq("id", id))) reload();
+      };
+      const ST = { pending: "Menunggu persetujuan", active: "Aktif", blocked: "Nonaktif" };
+      function userList() {
+        $("#ulist").replaceChildren(
+          ...S.users.map((u) =>
+            el(
+              "div",
+              { class: "li" },
+              el("span", {}, u.name, el("br"), el("small", { class: "mu" }, u.email + " - " + (u.role === "super" ? "Super Admin" : "Admin") + " - " + ST[u.status])),
+              u.id === S.me.id
+                ? el("span", { class: "mu" }, "Kamu")
+                : el(
+                    "button",
+                    u.status === "active"
+                      ? {
+                          class: "d",
+                          on: {
+                            click: () => {
+                              if (confirm("Nonaktifkan " + u.name + "?")) setStatus(u.id, "blocked");
+                            },
+                          },
+                        }
+                      : { on: { click: () => setStatus(u.id, "active") } },
+                    u.status === "active" ? "Nonaktifkan" : u.status === "pending" ? "Setujui" : "Aktifkan",
+                  ),
+            ),
+          ),
+        );
+      }
+    </script>
+  </body>
+</html>
